@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sua Proposta Exclusiva - Plano de Desempate de Demanda</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+    <!-- 
+    Chosen Palette: Supportive Mystic
+    Application Structure Plan: A single-page, top-to-bottom narrative flow designed to mirror the Hormozi-based persuasive logic. It moves the user (Carla) from (1) Her current pain points, to (2) The specific solution for her 'sacrifice' (video creation), (3) A visual comparison of the 'Value Stack' (Offer vs. Market), (4) A transparent breakdown of her investment, (5) The powerful risk-reversal (Guarantee), and (6) A clear Call to Action. This linear, story-driven structure is the most user-friendly way to present a sales proposal, as it builds an argument step-by-step, maximizing clarity and perceived value, far better than a "dashboard" or "tabbed" layout.
+    Visualization & Content Choices:
+    - Report Info: Current Problems (Slow business, R$1k wasted, video difficulty). Goal: Empathy/Inform. Viz/Method: HTML/CSS info cards. Interaction: None. Justification: Validates pain.
+    - Report Info: "Zero-Esforço" Content Plan. Goal: Organize/Inform. Viz/Method: HTML/CSS check-list. Interaction: None. Justification: Solves her 'sacrifice' (video) clearly.
+    - Report Info: Value Stack (R$4k value vs R$2k price). Goal: Compare/Persuade. Viz/Method: Chart.js Horizontal Bar Chart. Interaction: Hover tooltips. Justification: A direct visual comparison is the fastest way to show the "Oversize Offer". (Library: Chart.js/Canvas).
+    - Report Info: Investment Breakdown (R$2k split). Goal: Inform/Trust. Viz/Method: Chart.js Donut Chart. Interaction: Hover tooltips. Justification: A donut chart is the standard, intuitive way to show parts-of-a-whole, providing transparency. (Library: Chart.js/Canvas).
+    - Report Info: Guarantee (20 clients or free work). Goal: Trust/Risk Reversal. Viz/Method: HTML/CSS "Stat Card" and "Guarantee Card". Interaction: None. Justification: This is the emotional anchor; it needs to be a bold, unmissable text statement, not a chart.
+    CONFIRMATION: NO SVG graphics used. NO Mermaid JS used.
+    -->
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+        .chart-container {
+            position: relative;
+            width: 100%;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+            height: 250px;
+            max-height: 300px;
+        }
+        @media (min-width: 768px) {
+            .chart-container {
+                height: 300px;
+            }
+        }
+        .chart-container-donut {
+            position: relative;
+            width: 100%;
+            max-width: 350px;
+            margin-left: auto;
+            margin-right: auto;
+            height: 300px;
+            max-height: 350px;
+        }
+    </style>
+</head>
+<body class="bg-amber-50 text-stone-800 antialiased">
+
+    <div class="max-w-4xl mx-auto p-5 md:p-10">
+        
+        <header class="text-center mb-12">
+            <h1 class="text-3xl md:text-5xl font-bold text-indigo-800 mb-4">Sua Proposta Exclusiva</h1>
+            <p class="text-xl md:text-2xl text-stone-700">Plano de Desempate de Demanda (30 Dias)</p>
+        </header>
+
+        <main class="space-y-12">
+
+            <section id="problema" class="bg-white p-6 md:p-8 rounded-2xl shadow-lg">
+                <h2 class="text-2xl md:text-3xl font-bold text-indigo-800 mb-6 text-center">O Diagnóstico Atual: Vamos Mudar Esse Jogo</h2>
+                <p class="text-lg text-stone-700 mb-8 text-center max-w-2xl mx-auto">Carla, identificamos que sua prioridade é tirar o negócio da inércia. Você está pagando por um serviço que não traz resultados e perdendo um tempo valioso. Este é o nosso ponto de partida:</p>
+                
+                <div class="grid md:grid-cols-3 gap-6">
+                    <div class="border border-red-200 bg-red-50/50 p-6 rounded-xl text-center shadow-sm">
+                        <span class="text-5xl mb-3 block">📉</span>
+                        <h3 class="text-xl font-bold text-red-800 mb-2">Negócios Parados</h3>
+                        <p class="text-stone-700">A demanda está baixa, e a frustração de não ver novos clientes chegando é alta.</p>
+                    </div>
+                    <div class="border border-red-200 bg-red-50/50 p-6 rounded-xl text-center shadow-sm">
+                        <span class="text-5xl mb-3 block">💸</span>
+                        <h3 class="text-xl font-bold text-red-800 mb-2">Investimento Ineficaz</h3>
+                        <p class="text-stone-700">R$ 1.000 por mês em tráfego que não converte é um desperdício que vamos parar agora.</p>
+                    </div>
+                    <div class="border border-red-200 bg-red-50/50 p-6 rounded-xl text-center shadow-sm">
+                        <span class="text-5xl mb-3 block">🎥</span>
+                        <h3 class="text-xl font-bold text-red-800 mb-2">Barreira na Criação</h3>
+                        <p class="text-stone-700">A dificuldade para gravar vídeos está mantendo seus perfis parados. Nós vamos resolver isso.</p>
+                    </div>
+                </div>
+            </section>
+
+            <section id="solucao" class="bg-indigo-700 text-white p-6 md:p-8 rounded-2xl shadow-lg">
+                <h2 class="text-2xl md:text-3xl font-bold mb-6 text-center">1. A Solução: Produção "Zero-Esforço"</h2>
+                <p class="text-lg text-indigo-100 mb-8 text-center max-w-2xl mx-auto">Para resolver o problema dos perfis parados e eliminar seu esforço, vamos incluir a Produção de Conteúdo "Zero-Esforço". Nossa equipe cuidará de tudo para você.</p>
+                
+                <div class="bg-white/10 p-6 rounded-xl">
+                    <ul class="space-y-4 text-lg">
+                        <li class="flex items-center">
+                            <span class="text-2xl mr-4">✅</span>
+                            <div>
+                                <strong class="text-white">4 a 6 Peças de Conteúdo por Semana:</strong> Imagens e vídeos que vendem, criados para o seu público.
+                            </div>
+                        </li>
+                        <li class="flex items-center">
+                            <span class="text-2xl mr-4">✅</span>
+                            <div>
+                                <strong class="text-white">Roteiros Prontos para Aprovação:</strong> Você só precisa dizer "sim".
+                            </div>
+                        </li>
+                        <li class="flex items-center">
+                            <span class="text-2xl mr-4">✅</span>
+                            <div>
+                                <strong class="text-white">Edição a Partir dos Seus Áudios:</strong> Se preferir não aparecer, podemos usar sua voz de forma profissional e persuasiva.
+                            </div>
+                        </li>
+                    </ul>
+                </div>
+                <p class="text-center text-indigo-100 italic mt-6 text-lg">**Isso resolve o perfil parado e aumenta sua taxa de conversão, sem você ter trabalho algum.**</p>
+            </section>
+
+            <section id="valor" class="bg-white p-6 md:p-8 rounded-2xl shadow-lg">
+                <h2 class="text-2xl md:text-3xl font-bold text-indigo-800 mb-6 text-center">2. O Valor Empacotado (Sua Oferta)</h2>
+                <p class="text-lg text-stone-700 mb-8 text-center max-w-2xl mx-auto">Para este primeiro mês de teste, você não receberá apenas tráfego. Você receberá uma assessoria completa, produção de conteúdo e bônus, por uma fração do valor real de mercado.</p>
+                
+                <div class="chart-container">
+                    <canvas id="valueStackChart"></canvas>
+                </div>
+                
+                <div class="mt-8 flow-root">
+                    <ul class="divide-y divide-stone-200">
+                        <li class="py-3 flex justify-between text-lg"><span class="font-bold text-indigo-700">Assessoria Completa</span> <span class="font-semibold text-stone-600">Valor de Mercado: R$ 2.000</span></li>
+                        <li class="py-3 flex justify-between text-lg"><span class="font-bold text-indigo-700">Produção de Conteúdo</span> <span class="font-semibold text-stone-600">Valor de Mercado: R$ 1.500</span></li>
+                        <li class="py-3 flex justify-between text-lg"><span class="font-bold text-indigo-700">Otimização Google Meu Negócio</span> <span class="font-semibold text-stone-600">Valor de Mercado: R$ 500</span></li>
+                    </ul>
+                </div>
+            </section>
+
+            <section id="investimento" class="bg-white p-6 md:p-8 rounded-2xl shadow-lg">
+                <h2 class="text-2xl md:text-3xl font-bold text-indigo-800 mb-6 text-center">3. O Investimento Detalhado (Transparência Total)</h2>
+                <p class="text-lg text-stone-700 mb-8 text-center max-w-2xl mx-auto">Seu investimento total de R$ 2.000 é dividido de forma clara. Metade é para cobrir nossa assessoria e produção de conteúdo, e a outra metade é 100% sua, revertida diretamente em anúncios.</p>
+                
+                <div class="chart-container-donut">
+                    <canvas id="investmentDonutChart"></canvas>
+                </div>
+                <div class="text-center text-lg text-stone-700 mt-4">
+                    <p><span class="font-bold text-indigo-700">R$ 1.000</span> = Assessoria Completa + Produção de Conteúdo</p>
+                    <p><span class="font-bold text-amber-600">R$ 1.000</span> = Verba de Anúncios (Tráfego)</p>
+                </div>
+            </section>
+
+            <section id="garantia" class="text-center">
+                <h2 class="text-2xl md:text-3xl font-bold text-indigo-800 mb-6">4. A Garantia: Nosso Compromisso de Risco Zero</h2>
+                <p class="text-lg text-stone-700 mb-8 max-w-2xl mx-auto">Sei que você já se frustrou. Por isso, para provar nosso valor e eliminar 100% do seu risco, esta é a nossa promessa:</p>
+                
+                <div class="grid md:grid-cols-2 gap-6">
+                    <div class="bg-indigo-800 text-white p-8 rounded-2xl shadow-lg flex flex-col justify-center items-center">
+                        <span classlabel="Nossa Promessa" class="text-lg font-semibold text-indigo-100 uppercase tracking-widest">Nossa Promessa</span>
+                        <p class="text-7xl md:text-8xl font-bold my-4">20+</p>
+                        <p class="text-2xl font-semibold text-indigo-100">Clientes Qualificados</p>
+                        <p class="text-indigo-200 mt-2">Em 30 dias, gerados pelo nosso trabalho.</p>
+                    </div>
+                    <div class="bg-amber-400 text-stone-900 p-8 rounded-2xl shadow-lg flex flex-col justify-center items-center">
+                        <span class="text-7xl mb-4">🛡️</span>
+                        <h3 class="text-2xl font-bold mb-3">Garantia de Risco Zero</h3>
+                        <p class="text-lg font-medium">Se não atingirmos a meta de 20 clientes qualificados no primeiro mês, **continuamos trabalhando na assessoria DE GRAÇA** (você só cobre a verba de Ads) até batermos a meta.</p>
+                        <p class="text-lg font-bold mt-4">Você não perde nada. O risco é todo nosso.</p>
+                    </div>
+                </div>
+            </section>
+            
+            <section id="cta" class="bg-white p-10 rounded-2xl shadow-xl border-t-4 border-amber-500 text-center">
+                <h2 class="text-3xl font-bold text-indigo-800 mb-4">Vamos Começar Hoje?</h2>
+                <p class="text-xl text-stone-700 mb-8">Carla, vamos fechar hoje com este plano de Risco Zero e começar a desempacar sua demanda imediatamente?</p>
+                
+                <div class="bg-stone-100 p-6 rounded-lg border border-stone-200 inline-block">
+                    <p class="text-lg text-stone-800">Confirmação para início imediato:</p>
+                    <p class="text-3xl font-bold text-indigo-800 my-2">Total: R$ 2.000,00</p>
+                    <p class="text-sm text-stone-600">(R$ 1.000 Assessoria/Conteúdo + R$ 1.000 Verba Ads)</p>
+                </div>
+                
+                <div class="mt-8">
+                    <a href="https://api.whatsapp.com/send?phone=5577981539804&text=Vamos%20iniciar%20o%20teste.%20" target="_blank" class="inline-block bg-amber-500 hover:bg-amber-600 text-stone-900 font-bold text-2xl py-4 px-10 rounded-lg shadow-lg transition-transform transform hover:scale-105">
+                        Sim, Quero Começar Agora!
+                    </a>
+                    <p class="text-sm text-stone-600 mt-4">Ao clicar, você será direcionado para confirmar e receber o link de pagamento.</p>
+                </div>
+            </section>
+
+        </main>
+    </div>
+
+    <script>
+        function wrapText(context, text, x, y, maxWidth, lineHeight) {
+            let words = text.split(' ');
+            let line = '';
+            for (let n = 0; n < words.length; n++) {
+                let testLine = line + words[n] + ' ';
+                let metrics = context.measureText(testLine);
+                let testWidth = metrics.width;
+                if (testWidth > maxWidth && n > 0) {
+                    context.fillText(line, x, y);
+                    line = words[n] + ' ';
+                    y += lineHeight;
+                } else {
+                    line = testLine;
+                }
+            }
+            context.fillText(line, x, y);
+        }
+
+        window.onload = function () {
+            
+            const valueStackCtx = document.getElementById('valueStackChart').getContext('2d');
+            new Chart(valueStackCtx, {
+                type: 'bar',
+                data: {
+                    labels: ['Valor Real de Mercado', 'Seu Investimento (Teste)'],
+                    datasets: [{
+                        label: 'Comparativo de Valor (R$)',
+                        data: [4000, 2000],
+                        backgroundColor: [
+                            '#c7d2fe', 
+                            '#4f46e5'  
+                        ],
+                        borderColor: [
+                            '#a5b4fc',
+                            '#4338ca'
+                        ],
+                        borderWidth: 1
+                    }]
+                },
+                options: {
+                    indexAxis: 'y',
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: {
+                            display: false
+                        },
+                        tooltip: {
+                            callbacks: {
+                                label: function(context) {
+                                    return ` R$ ${context.raw.toLocaleString('pt-BR')}`;
+                                }
+                            }
+                        }
+                    },
+                    scales: {
+                        x: {
+                            beginAtZero: true,
+                            ticks: {
+                                callback: function(value) {
+                                    return 'R$ ' + value;
+                                }
+                            }
+                        }
+                    }
+                }
+            });
+
+            const investmentDonutCtx = document.getElementById('investmentDonutChart').getContext('2d');
+            new Chart(investmentDonutCtx, {
+                type: 'doughnut',
+                data: {
+                    labels: ['Assessoria + Conteúdo', 'Verba para Anúncios'],
+                    datasets: [{
+                        label: 'Seu Investimento',
+                        data: [1000, 1000],
+                        backgroundColor: [
+                            '#4f46e5', 
+                            '#f59e0b'  
+                        ],
+                        hoverOffset: 4
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: {
+                            position: 'bottom',
+                        },
+                        tooltip: {
+                            callbacks: {
+                                label: function(context) {
+                                    return ` ${context.label}: R$ ${context.raw.toLocaleString('pt-BR')}`;
+                                }
+                            }
+                        }
+                    }
+                }
+            });
+        };
+    </script>
+
+</body>
+</html>
